@@ -1,0 +1,201 @@
+:root {
+  --bg: #ffffff;
+  --fg: #000000;
+  --muted: #5a5a5a;
+  --rule: #6b6b6b;
+  --font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, 'Courier New', monospace;
+  --font-title: 'Shippori Mincho B1', serif;
+  --font-label: 'Oswald', 'Arial Narrow', sans-serif;
+  --font-name: 'Charlottenburg Classic', sans-serif;
+  --meadow-h: clamp(280px, 46vh, 460px);
+  --meadow-top-h: clamp(140px, 22vh, 220px);
+}
+
+html[data-theme="dark"] {
+  --bg: #181818;
+  --fg: #ededed;
+  --muted: #9a9a9a;
+  --rule: #555555;
+}
+
+:root {
+  --scrim: rgba(255, 255, 255, 0.84);
+  --scrim-page: rgba(255, 255, 255, 0.95);
+}
+
+html[data-theme="dark"] {
+  --scrim: rgba(24, 24, 24, 0.82);
+  --scrim-page: rgba(24, 24, 24, 0.94);
+}
+
+@font-face {
+  font-family: 'Charlottenburg Classic';
+  src: url('fonts/Charlottenburg_W-Classic.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  /* column layout so the meadow can be pushed to the bottom on short pages */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-mono);
+  line-height: 1.6;
+  font-size: 16px;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: var(--scrim);
+  pointer-events: none;
+}
+
+.page {
+  max-width: 900px;
+  width: 100%;
+  margin: 40px auto;
+  padding: 0 20px;
+  position: relative;
+  background: var(--scrim-page);
+  box-shadow: 0 0 70px 70px var(--scrim-page);
+}
+
+a {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+
+a:hover {
+  color: var(--muted);
+}
+
+hr {
+  border: none;
+  border-top: 2px solid var(--rule);
+  margin: 28px 0;
+}
+
+nav.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  margin-bottom: 36px;
+  font-family: var(--font-label);
+}
+
+nav.site-nav a {
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: none;
+  border: none;
+  padding: 0;
+  margin-right: 8px;
+  color: var(--fg);
+  cursor: pointer;
+  line-height: 0;
+}
+
+.theme-toggle svg {
+  width: 22px;
+  height: 22px;
+}
+
+.theme-toggle .icon-sun { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-moon { display: none; }
+html[data-theme="dark"] .theme-toggle .icon-sun { display: block; }
+
+h1 {
+  font-family: var(--font-title);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 2.1rem;
+  letter-spacing: 1px;
+  margin: 0 0 6px;
+}
+
+h2 {
+  font-family: var(--font-label);
+  font-size: 1rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin: 28px 0 10px;
+}
+
+.subtitle,
+.meta {
+  color: var(--muted);
+}
+
+.site-name {
+  font-family: var(--font-name);
+  font-size: 2.6rem;
+  letter-spacing: 0.5px;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+#life-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Painted meadow closing out the document. It is in normal flow at the very
+   end of the page, not pinned to the viewport, so you only meet it once you
+   have scrolled all the way down. `margin-top: auto` keeps it on the bottom
+   edge on pages too short to scroll. */
+#meadow-bg {
+  display: block;
+  width: 100%;
+  height: var(--meadow-h);
+  margin-top: auto;
+  pointer-events: none;
+}
+
+/* The same meadow again as a header, shorter and turned 180° so the dense
+   growth hangs off the top edge and dissolves downward into the page. The
+   half-turn (rather than a plain vertical flip) also reverses it left-to-right,
+   so the skyline does not read as a mirror image of the footer's. */
+#meadow-top {
+  display: block;
+  width: 100%;
+  height: var(--meadow-top-h);
+  transform: rotate(180deg);
+  pointer-events: none;
+}
+
+@media (max-width: 900px) {
+  :root { --meadow-h: 240px; --meadow-top-h: 120px; }
+}
+
+@media (max-width: 560px) {
+  :root { --meadow-h: 190px; --meadow-top-h: 95px; }
+}
