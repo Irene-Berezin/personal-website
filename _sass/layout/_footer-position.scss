@@ -1,0 +1,32 @@
+/* ==========================================================================
+   FOOTER POSITION
+   The footer sits at the bottom of the window on short pages and right after
+   the content on long ones, at every screen width. It never covers the text.
+   (The template pins it over the content on wide screens and lets it float
+   up under short pages on narrow ones.)
+   ========================================================================== */
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* the template's script reserves space for a pinned footer; not needed here */
+  margin-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+
+#main {
+  width: 100%;
+}
+
+.page__footer {
+  position: relative;
+  bottom: auto;
+  float: none;
+  margin-top: auto;
+}
+
+/* keep some space between the content and the footer */
+#main {
+  margin-bottom: 3em;
+}

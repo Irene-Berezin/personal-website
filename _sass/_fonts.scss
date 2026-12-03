@@ -1,0 +1,12 @@
+/* ==========================================================================
+   FONTS
+   EB Garamond everywhere (loaded from Google Fonts in _includes/head/custom.html).
+   Delete "fonts" from assets/css/main.scss to go back to the template's system font.
+   ========================================================================== */
+
+$serif                      : "EB Garamond", Garamond, Georgia, serif;
+$sans-serif                 : $serif;
+$sans-serif-narrow          : $serif;
+$global-font-family         : $serif;
+$header-font-family         : $serif;
+$caption-font-family        : $serif;

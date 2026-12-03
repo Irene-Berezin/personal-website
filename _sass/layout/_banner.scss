@@ -1,0 +1,28 @@
+/* ==========================================================================
+   BANNER
+   On pages with a header image (e.g. the Garibaldi photo on the home page),
+   start the sidebar below the image instead of pinning it to the top of the
+   window, so the two don't overlap. It still sticks while you scroll.
+   ========================================================================== */
+
+@media screen and (min-width: $sidebar-screen-min-width) {
+  .page__hero ~ #main > .sidebar {
+    position: sticky;
+    top: 0;
+    bottom: auto;
+    height: auto;
+    max-height: 100vh;
+    margin-top: 0;
+    /* the template's script adds the header's height as top padding; keep it small here */
+    padding-top: 0 !important;
+  }
+
+  .page__hero ~ #main > .sidebar.sticky {
+    top: $masthead-height;
+  }
+}
+
+/* the content below already has its own top margin */
+.page__hero {
+  margin-bottom: 0;
+}

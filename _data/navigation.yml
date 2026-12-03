@@ -1,0 +1,5 @@
+# Links in the header, in order. The site title (home) is always first.
+
+main:
+  - title: "Notes"
+    url: /notes/
