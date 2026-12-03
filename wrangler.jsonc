@@ -1,0 +1,13 @@
+// Upload settings for ireneberezin.com, used by `npm run deploy`.
+// The site is a Cloudflare Worker that only serves static files (no Pages project).
+{
+  "name": "lingering-sky-5377",
+  "compatibility_date": "2026-09-23",
+  "assets": {
+    // Built by scripts/deploy.sh. Never point this at _site: a running
+    // `jekyll serve` rewrites _site with http://localhost:4000 links.
+    "directory": "./_deploy",
+    // Missing pages show the site's own 404 page.
+    "not_found_handling": "404-page"
+  }
+}

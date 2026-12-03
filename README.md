@@ -10,6 +10,7 @@ Personal academic site built with [Jekyll](https://jekyllrb.com) and
 |---|---|
 | Home page text | `_pages/about.md` |
 | CV page | `_pages/cv.md` |
+| Notes and Friends pages | `_pages/notes.md`, `_pages/friends.md` |
 | Sidebar (name, bio, links, photo) | `author:` block in `_config.yml` |
 | Header links | `_data/navigation.yml` |
 | Colour theme | `site_theme` in `_config.yml` (`default` or `mint`; `air`, `sunrise`, `dirt` and `contrast` are in `_unused/template/_sass/theme/` and need moving back first) |
@@ -31,7 +32,20 @@ Then open http://localhost:4000.
 
 ## Deploy
 
-- **Cloudflare Pages**: build command `bundle exec jekyll build`, output directory `_site`.
-- **GitHub Pages**: Settings → Pages → Source: GitHub Actions → "Jekyll".
+```bash
+npm run deploy
+```
+
+This builds the site for production into `_deploy/`, stops if any page links to
+`localhost`, and uploads it to ireneberezin.com. The site is the Cloudflare Worker
+`lingering-sky-5377` (static files only, no Pages project); the settings are in
+`wrangler.jsonc` and the steps in `scripts/deploy.sh`. The first run may ask you to sign
+in to Cloudflare in the browser.
+
+Don't upload `_site/`: a running `jekyll serve` rewrites it with `http://localhost:4000`
+links.
+
+To undo an upload: `npx wrangler rollback --name lingering-sky-5377`, then pick the
+previous version.
 
 `assets/js/main.min.js` is committed. If you edit `assets/js/_main.js` or `theme.js`, rebuild it with `npm install && npm run build:js`.

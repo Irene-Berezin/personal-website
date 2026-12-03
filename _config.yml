@@ -181,6 +181,8 @@ exclude:
   - log
   - node_modules
   - package.json*
+  - wrangler.jsonc
+  - scripts
   - Rakefile
   - README
   - tmp

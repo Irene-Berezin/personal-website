@@ -1,5 +1,7 @@
 # Ignore the contents of the _site directory and other cache directories
 _site/
+_deploy/
+.wrangler/
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata
