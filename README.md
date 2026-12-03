@@ -37,7 +37,8 @@ npm run deploy
 ```
 
 This builds the site for production into `_deploy/`, stops if any page links to
-`localhost`, and uploads it to ireneberezin.com. The site is the Cloudflare Worker
+`localhost`, commits any changes as "update", uploads the site to ireneberezin.com, and
+pushes to GitHub. If the upload fails, nothing is pushed. The site is the Cloudflare Worker
 `lingering-sky-5377` (static files only, no Pages project); the settings are in
 `wrangler.jsonc` and the steps in `scripts/deploy.sh`. The first run may ask you to sign
 in to Cloudflare in the browser.

@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Build the site for production and upload it to ireneberezin.com.
+# Build the site for production, commit any changes as "update",
+# upload it to ireneberezin.com, then push to GitHub.
 # Run with: npm run deploy
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -19,11 +20,15 @@ if grep -rlI --exclude='*.map' localhost _deploy; then
   exit 1
 fi
 
-MESSAGE="$(git log -1 --format='%h %s')"
 if [ -n "$(git status --porcelain)" ]; then
-  MESSAGE="$MESSAGE (plus uncommitted changes)"
+  echo "Committing your changes as \"update\"..."
+  git add -A
+  git commit -q -m "update"
 fi
 
 echo "Uploading to ireneberezin.com..."
-npx --yes wrangler@4 deploy --message "$MESSAGE"
-echo "Done: https://ireneberezin.com"
+npx --yes wrangler@4 deploy --message "$(git log -1 --format='%h %s')"
+
+echo "Pushing to GitHub..."
+git push -q origin HEAD
+echo "Done: https://ireneberezin.com is live and GitHub is up to date."
